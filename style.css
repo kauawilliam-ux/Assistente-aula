@@ -821,3 +821,101 @@ body.high-contrast .toast-error {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* --- TELA DE BOAS-VINDAS --- */
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+        radial-gradient(600px circle at 20% 15%, rgba(99, 102, 241, 0.3), transparent 60%),
+        radial-gradient(520px circle at 85% 85%, rgba(34, 211, 238, 0.18), transparent 60%),
+        var(--bg-color);
+    transition: opacity 0.6s var(--transition-smooth), visibility 0.6s;
+}
+
+.welcome-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-card {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    padding: 40px 30px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 40px var(--primary-glow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    animation: welcomeIn 0.9s var(--transition-smooth) both;
+}
+
+.welcome-logo {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: 16px;
+    animation: welcomeFloat 3s ease-in-out infinite;
+}
+
+.welcome-card h2 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    background: linear-gradient(120deg, #e0e7ff 0%, #a5b4fc 40%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: welcomeIn 0.9s 0.2s var(--transition-smooth) both;
+}
+
+.welcome-subtitle {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    margin: 4px 0 14px;
+    animation: welcomeIn 0.9s 0.35s var(--transition-smooth) both;
+}
+
+.welcome-text {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 26px;
+    animation: welcomeIn 0.9s 0.5s var(--transition-smooth) both;
+}
+
+.welcome-card .btn {
+    width: 100%;
+    animation: welcomeIn 0.9s 0.65s var(--transition-smooth) both;
+}
+
+@keyframes welcomeIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes welcomeFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+body.high-contrast .welcome-screen {
+    background: #000;
+}
+
+body.high-contrast .welcome-card {
+    border: 2px solid var(--text-color);
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+body.high-contrast .welcome-card h2 {
+    background: none;
+    -webkit-text-fill-color: var(--text-color);
+}
