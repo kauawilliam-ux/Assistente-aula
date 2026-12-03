@@ -338,12 +338,23 @@ window.toggleZoom = () => {
 
     if (document.body.classList.contains('large-text')) {
         showToast("Tamanho do texto aumentado!");
+        speakTextDirect("Letra aumentada.");
     } else {
         showToast("Tamanho do texto restaurado.");
+        speakTextDirect("Letra restaurada ao tamanho normal.");
     }
 };
 
-window.toggleContrast = () => { document.body.classList.toggle('high-contrast'); vibrateDiscrete(); };
+window.toggleContrast = () => {
+    document.body.classList.toggle('high-contrast');
+    vibrateDiscrete();
+
+    if (document.body.classList.contains('high-contrast')) {
+        speakTextDirect("Alto contraste ativado.");
+    } else {
+        speakTextDirect("Alto contraste desativado.");
+    }
+};
 
 window.generateSummary = function() {
     vibrateDiscrete();
@@ -496,3 +507,17 @@ window.deleteClass = async function(id) {
         }
     }
 };
+
+// --- TELA DE BOAS-VINDAS ---
+const welcomeScreen = document.getElementById('welcome-screen');
+const btnWelcome = document.getElementById('btn-welcome');
+
+if (welcomeScreen && btnWelcome) {
+    btnWelcome.focus(); // facilita o uso por teclado e leitores de tela
+
+    btnWelcome.addEventListener('click', () => {
+        vibrateDiscrete();
+        welcomeScreen.classList.add('hide');
+        setTimeout(() => welcomeScreen.remove(), 700);
+    });
+}
